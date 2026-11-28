@@ -6,7 +6,7 @@ Free for personal and internal business use · Windows · Read-only audit · Wor
 
 [![Download Steam Library Health Auditor](https://img.shields.io/badge/Download-Steam_Library_Health_Auditor-2ea44f?style=for-the-badge)](https://github.com/robbins123456-svg/steam-library-health-auditor-releases/releases)
 
-**[Official downloads and release notes](https://github.com/robbins123456-svg/steam-library-health-auditor-releases/releases)** · [Quick start](#getting-started) · [Privacy and support](Docs/PRIVACY.md)
+**[Official downloads and release notes](https://github.com/robbins123456-svg/steam-library-health-auditor-releases/releases)** · [Quick start](#download-and-run) · [Screenshots](#screenshots) · [Privacy and support](Docs/PRIVACY.md)
 
 ## At a glance
 
@@ -24,6 +24,55 @@ Steam Library Health Auditor is a portable Windows utility that examines your St
 | Changes between scans | Track findings, library health and progress over time. |
 
 **You remain in control.** The audit never automatically deletes, moves, repairs or modifies Steam or game files. Findings and storage savings are advisory; confirm them in Steam and back up important files before acting. The health score measures library readiness, not physical drive health.
+
+## Screenshots
+
+### Interactive library health dashboard
+
+![Steam Library Health Auditor RC3 dashboard with health score, storage estimates, and collapsible report sections](Screenshots/02-dashboard.png)
+
+*Actual RC3 report from a sample real-world audit. Potential cleanup estimates require verification; they are not guaranteed reclaimable space.*
+
+<details>
+<summary><strong>Actionable findings and duplicate installation review</strong></summary>
+
+### Actionable findings
+
+![Filterable findings with individual game evidence and recommendations](Screenshots/03-actionable-findings.png)
+
+### Potential duplicate cleanup
+
+![Side-by-side retained and potentially redundant game installations with preservation guidance](Screenshots/04-duplicate-cleanup.png)
+
+</details>
+
+<details>
+<summary><strong>SSD/HDD placement and drive capacity</strong></summary>
+
+### Game placement recommendations
+
+![Game storage requirements and destination capacity checks](Screenshots/05-storage-placement.png)
+
+### Drive capacity and update-space reserves
+
+![Library availability, storage media and free-space warnings](Screenshots/06-drive-capacity.png)
+
+</details>
+
+<details>
+<summary><strong>Startup menu and console audit</strong></summary>
+
+### Startup menu
+
+![RC3 startup menu showing audit, settings, updates and support options](Screenshots/01-startup-menu.png)
+
+### Console audit summary
+
+![Read-only console scan results and recommended next actions](Screenshots/07-console-audit-summary.png)
+
+</details>
+
+*Screenshots are from the actual application; selected identifying details have been obscured for public display. Your results will vary.*
 
 ## Download and run
 
