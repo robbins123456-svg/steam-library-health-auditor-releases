@@ -1,13 +1,45 @@
 # Steam Library Health Auditor
 
-**v4.5.5-rc.3 — WORK IN PROGRESS / PRE-RELEASE**
+**Find potential Steam library problems, reclaimable storage and better ways to organize your installed games — without automatically changing your game files.**
 
-A read-only Windows diagnostic tool for Steam library installations. It scans library and manifest evidence, identifies things to review, estimates health, and creates a local interactive HTML report. **This is an in-progress release candidate, not a stable or completed 1.0 release.** Results are advisory, may contain mistakes, and must be checked before any manual cleanup.
+Free for personal and internal business use · Windows · Read-only audit · Work in progress
 
-![Windows](https://img.shields.io/badge/platform-Windows-lightgrey)
-![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-blue)
-![Status](https://img.shields.io/badge/status-work%20in%20progress-orange)
-![License](https://img.shields.io/badge/license-custom%20freeware-blue)
+[![Download Steam Library Health Auditor](https://img.shields.io/badge/Download-Steam_Library_Health_Auditor-2ea44f?style=for-the-badge)](https://github.com/robbins123456-svg/steam-library-health-auditor-releases/releases)
+
+**[Official downloads and release notes](https://github.com/robbins123456-svg/steam-library-health-auditor-releases/releases)** · [Quick start](#getting-started) · [Privacy and support](Docs/PRIVACY.md)
+
+## At a glance
+
+Steam Library Health Auditor is a portable Windows utility that examines your Steam libraries and produces an interactive, local report. It is especially useful if you have multiple drives, frequently move or uninstall games, or want to understand where your storage is being used.
+
+| What it can find | Why it matters |
+|---|---|
+| Potential duplicate game installations | Identify copies that deserve review before reclaiming space. |
+| Leftover folders and untracked game files | Find possible storage recovery opportunities while protecting saves and mods. |
+| Potentially recoverable installations | Investigate existing files before downloading games again. |
+| Missing or inaccessible Steam libraries | Identify drives or library paths that need attention. |
+| Installation and update concerns | Review Steam-reported missing/corrupt files or recent update failures. |
+| SSD/HDD placement opportunities | Compare published game requirements with available drives. |
+| Low free space and update-space concerns | Plan capacity for future Steam updates and game moves. |
+| Changes between scans | Track findings, library health and progress over time. |
+
+**You remain in control.** The audit never automatically deletes, moves, repairs or modifies Steam or game files. Findings and storage savings are advisory; confirm them in Steam and back up important files before acting. The health score measures library readiness, not physical drive health.
+
+## Download and run
+
+1. Open the [official releases page](https://github.com/robbins123456-svg/steam-library-health-auditor-releases/releases).
+2. Choose the newest appropriate release and download **SteamLibraryHealthAuditor.zip** under Assets. Download the matching SHA256SUMS.txt to verify the archive.
+3. Extract the entire ZIP into a folder you can write to.
+4. Open **Start Here.bat**, then press Enter or select **1 — Run library audit**.
+5. Review the local interactive report when it opens.
+
+No GitHub account is needed for the public download. Internet access is optional for the audit itself. Application updates are available from option 7 with explicit approval.
+
+**Current release: v4.5.5-rc.3 — public pre-release.** This is not a finished 1.0 release. The current build passed 233 automated regression tests and hands-on acceptance, including a live RC2-to-RC3 upgrade with preserved settings and report history. Independent current-build testing is still outstanding.
+
+---
+
+## Detailed documentation
 
 ## AI disclosure
 
@@ -25,7 +57,7 @@ This tool is developed with AI assistance. I set the goals and guide development
 
 ## Privacy
 
-The audit is local-first. Optional Steam requirements lookups and manual application updates are separate from local diagnostic export. The auditor does not automatically transmit audit or support data. See [Privacy and support reports](Docs/PRIVACY.md) for the full notice. Keep support reports local unless the maintainer requests a private submission.
+The audit is local-first. Optional Steam requirements lookups and manual application updates are separate from local diagnostic export. The auditor does not automatically transmit audit or support data. See [Privacy and support reports](Docs/PRIVACY.md) for the full notice. Keep support reports local; private diagnostic intake is not yet open.
 
 ## Getting started
 
@@ -82,7 +114,7 @@ Use Start Here option 5 (Settings) to enable or disable monthly requirements che
 
 Option 4 creates a local Basic, Detailed, Full or customized support ZIP after preview and approval. Select the intended audit attempt; unavailable or overwritten linked evidence is not replaced with another audit. Custom starts with Basic defaults: toggle categories, B resets to Basic, D resets to Detailed, E edits the comment, P previews and returns to selections, C requests exact ZIP approval, and Q cancels. An incomplete preview must be completed before approval; changes invalidate the prior preview. Keep ZIPs local in `Support Reports` unless the maintainer requests a private submission after intake opens; see [Privacy](Docs/PRIVACY.md).
 
-Option 8 opens Contact Support with Gmail, Outlook.com/Hotmail, default mail handler or clipboard choices; review and send the generic email yourself. No browser selection, automatic attachments, sending or uploads. Contact is also offered after ZIP creation. The maintainer sends a case-specific Dropbox File Request only if evidence is needed and intake is available. General support is available internationally; initial diagnostic file intake is planned for US users only and is not yet open.
+Option 8 opens Contact Support with Gmail, Outlook.com/Hotmail, default mail handler or clipboard choices; review and send the generic email yourself. Webmail opens in your default browser; no automatic attachments, sending or uploads. Contact is also offered after ZIP creation. The maintainer sends a case-specific Dropbox File Request only if evidence is needed and intake is available. General support is available internationally; initial diagnostic file intake is planned for US users only and is not yet open.
 
 Option 7 checks the official public GitHub release endpoint only after approval. Prereleases require a separate opt-in for each check. A failed network request or unavailable endpoint returns to the menu without installing anything. Download and install require separate approval; the checksum and package layout are validated before installation into a new sibling folder. Optional migration copies selected settings, caches and audit history, not support ZIPs or old HTML reports/traces. Run a new audit in the new folder; rollback is simply opening the previous Start Here.bat. No automatic launch or background checks.
 
@@ -134,7 +166,7 @@ See the full packaged `LICENSE.txt` (repository `LICENSE`) for the authoritative
 
 ## Release status
 
-**v4.5.5-rc.3 — pre-release / active development.** This documentation-focused update builds on RC2, which passed 231 automated Windows regression tests and 11 hands-on packaged acceptance checks, including the support menu, Custom preview, and update consent/failure handling. RC2 was publicly released on November 27, 2026 (Pacific time). Independent current-package verification and end-to-end updater installation are not yet established. This software may contain defects, incomplete recommendations, and changing behavior. Development continues. The original development repository, reports, validation data and internal history are private and **are not part of the user download**.
+**v4.5.5-rc.3 — pre-release / active development.** This documentation-focused update builds on RC2, which passed 231 automated Windows regression tests and 11 hands-on packaged acceptance checks, including the support menu, Custom preview, and update consent/failure handling. RC2 was publicly released on November 27, 2026 (Pacific time). RC3 passed 233 automated regression tests, six final interactive acceptance checks, and the live RC2-to-RC3 update including eight migration checks and a functional rollback launch. Independent current-package verification remains outstanding. This software may contain defects, incomplete recommendations, and changing behavior. Development continues. The original development repository, reports, validation data and internal history are private and **are not part of the user download**.
 
 For user-facing technical details see the `Documentation` folder in the ZIP (or `Docs` in the distribution repository).
 
