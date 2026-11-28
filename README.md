@@ -1,0 +1,134 @@
+# Steam Library Health Auditor
+
+**v4.5.5-rc.2 — WORK IN PROGRESS / PRE-RELEASE**
+
+A read-only Windows diagnostic tool for Steam library installations. It scans library and manifest evidence, identifies things to review, estimates health, and creates a local interactive HTML report. **This is an in-progress release candidate, not a stable or completed 1.0 release.** Results are advisory, may contain mistakes, and must be checked before any manual cleanup.
+
+![Windows](https://img.shields.io/badge/platform-Windows-lightgrey)
+![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-blue)
+![Status](https://img.shields.io/badge/status-work%20in%20progress-orange)
+![License](https://img.shields.io/badge/license-custom%20freeware-blue)
+
+## AI disclosure
+
+This tool is developed with AI assistance. I set the goals and guide development; AI tools help draft and revise code, tests, analysis and documentation. Verification includes automated checks and hands-on use. The project’s test documentation and release notes describe the checks performed, known limitations and work still in progress.
+
+## What it does
+
+- Locates registered Steam libraries and flags inaccessible drives.
+- Reports game-sized untracked folders, orphaned manifests, remnants, abandoned downloads, and other findings.
+- Identifies possible duplicate installations, showing per-copy sizes, recent file-write evidence and source-library paths **without claiming which copy is active or safe to delete**.
+- Classifies findings as **VERIFY**, **REVIEW**, **CLEANUP**, or **IGNORE**, with guidance rather than automatic changes.
+- Tracks scan history and significant changes in a collapsible, reorderable local report with System, Light and Dark appearance.
+- Offers read-only SSD/HDD storage-placement suggestions, separating researched requirements from unknown titles.
+- Optionally checks public Steam Store storage requirements after explicit first-run consent; the preference persists and is limited to the first audit you launch in each calendar month.
+
+## Privacy
+
+The audit is local-first. Optional Steam requirements lookups and manual application updates are separate from local diagnostic export. The auditor does not automatically transmit audit or support data. See [Privacy and support reports](Docs/PRIVACY.md) for the full notice. Keep support reports local unless the maintainer requests a private submission.
+
+## Getting started
+
+**Performance recommendation:** Pause Steam downloads, installations and updates before starting the audit, especially when a mechanical hard drive (HDD) is in use. Concurrent Steam disk activity can substantially increase scan time. Resume downloads after the audit finishes. The auditor does not pause or alter Steam itself.
+
+Installed-folder size measurements can run concurrently across distinct mapped disks (up to four workers, one per disk). Ambiguous mappings and failed worker measurements fall back to sequential sizing. Use `Program\Run_Audit.ps1 -SequentialScan` in PowerShell to disable parallel sizing for troubleshooting.
+
+**Official distribution only:** When the pre-release is published, download `SteamLibraryHealthAuditor.zip` from the project's *official GitHub Releases page*. Do not obtain copies from third-party mirrors or receive repackaged copies. An official link and SHA-256 checksum will accompany the public release. **This candidate has not yet been published.**
+
+1. Extract the ZIP to a folder of your choosing, for example `C:\Tools\Steam Library Health Auditor`.
+2. Double-click **`Start Here.bat`** and press Enter or choose 1.
+3. On first launch, answer the optional Steam requirements lookup prompt.
+4. Open the generated `Reports\SteamLibraryAudit_Viewer.html` if it does not open automatically.
+
+The audit does **not** delete, move, repair, verify, or rewrite Steam/game files. It creates or updates its own reports under `Reports` and preference/cache files under `Program/Working`, unless you choose a different report folder.
+
+### Reading the report
+
+- **Theme:** System follows the browser/Windows appearance preference; Light and Dark override it. Theme and section order are saved locally in the browser when permitted. Use the toolbar to change them; storage may not persist between browsers or file locations.
+- **Recommended cleanup (verify first):** combines high-confidence CLEANUP findings with additional duplicate and orphan/residual recommendations. The per-library table uses the same total. Review and recoverable amounts can overlap it; do not add these amounts together. Health and history continue to use original finding metrics.
+- **History details:** History scan rows expand to show every saved new, resolved and action-changed finding, including recorded paths, actions and sizes, and significant metric changes since the preceding retained snapshot. Resolved means the previous finding is absent from the current scan; an action change to IGNORE is tracked separately. A resolution is not proof of repair or deletion, and unavailable libraries or changed scan scope can affect comparisons.
+- **Section highlights:** collapsed headers show relevant attention counts, cleanup estimates, history changes and discovery status. Counts describe the whole report, not the current table filters.
+- **Storage Placement:** shows drive capacity warnings, current media evidence and per-game destination checks. Missing libraries pulse every two seconds unless reduced-motion settings disable animation.
+
+### Storage and preservation details
+
+Conditional duplicate guidance can recognize equal-sized unregistered copies when complete bounded inventories of relative paths, file lengths and file-write timestamps match a uniquely retained, registered installation. This is metadata equivalence only, not byte-for-byte content verification. A matching inventory must agree with the measured folder size. Inventories over 100,000 entries, unreadable paths and reparse points do not establish a match. Duplicate and orphan/residual guidance includes up to 12 relative save/mod/config path examples and a count of possible preservation items; these are name-based clues, not proof of personal data. Check external save locations and Steam userdata too. Confirm the retained installation in Steam and preserve unique data before removing anything.
+
+Drive warnings remain visible when Storage Placement is collapsed. Critical free space means less than 5%; amber means below the recommended reserve; unavailable libraries are red with a continuous two-second yellow-to-red pulse (disabled by reduced-motion settings). The recommended free-space reserve is the larger of 15% of volume capacity and the largest observed planned update-staging size for a currently registered installation on that volume. The audit reads at most the last 30,000 lines of each local Steam content log (current and previous), pairs update starts with same-timestamp Fully Installed / Update Started states, and retains per-AppID maxima in Program/Working/update-stage-history.json. This is logical planned staging, not measured peak disk usage or a guarantee for future updates; sparse files and alternate staging locations can reduce local usage. Missing history stays unknown. Destination checks preserve the reserve after a move, including the incoming game's observed staging requirement, and remain advisory, per game, not a combined move plan. No game files are modified or hardware information sent online.
+
+Drive media is identified from Windows storage metadata. If Windows leaves the medium unspecified, the auditor may use a local, attribute-only seek-penalty query on directly attached disks. The report identifies this inference and leaves unsupported or ambiguous devices Unknown; it does not request elevation or send hardware identifiers online. If the direct disk query is unavailable, the built-in Windows `fsutil fsinfo sectorinfo` volume query can supply seek evidence. On an interactive launch, if a uniquely identified supported disk remains Unknown, choose 1 (HDD), 2 (SSD), or 3/Enter (Unknown). Choices are saved locally under `Program/Working/DriveMedia` using a hashed hardware identity, not the drive letter, and only used when automatic detection is unavailable. Use `Program\Run_Audit.ps1 -ReviewDriveMedia` in PowerShell to revisit unresolved disk choices, or `-NoMediaPrompt` to suppress prompts for unattended runs. Unknown is not confirmed SSD or HDD: SSD-required/preferred games on it are flagged for review, and it is not a verified HDD destination. Localized or inaccessible seek-query output may require manual confirmation.
+
+The duplicate/orphan recommendation totals are gross logical folder sizes, not guaranteed space recovered. Do not remove a folder merely because it matches an inventory. Verify the retained location in Steam first and back up personal files. Check Steam Downloads before removing stale staging data. USB link speed is not measured; an identified external SSD may still be bottlenecked by its connection.
+
+### Refresh preferences
+
+Use Start Here option 5 (Settings) to enable or disable monthly requirements checks without running an audit. On the first audit, Enter or y enables the optional lookup and n declines. Option 2 performs a separately approved manual refresh after an audit; rerun the audit to apply cached results. For an offline run, use the PowerShell example below. Direct scanner invocation is offline. The optional HTTPS requests send installed game AppIDs, not local paths or Steam credentials. No background lookup runs.
+
+### Support and application updates
+
+Option 4 creates a local Basic, Detailed, Full or customized support ZIP after preview and approval. Keep it local until verified private support intake is available; see [Privacy](Docs/PRIVACY.md). Option 7 checks the official public GitHub release endpoint only after approval; it may be unavailable before publication. Updates install alongside the old version with optional local migration, not replace it. Option 8 opens Contact Support with Gmail, Outlook.com, default mail handler or clipboard choices; no attachments or automatic sends. Custom report previews return to the selection menu; C requests separate exact ZIP approval.
+
+### Run from PowerShell outside the program folder
+
+```powershell
+$auditorRoot = 'C:\Tools\Steam Library Health Auditor'
+& "$auditorRoot\Start Here.bat"
+
+# Completely offline, no browser launch, use a custom report folder:
+powershell -NoProfile -ExecutionPolicy Bypass -File "$auditorRoot\Program\Run_Audit.ps1" -NoRecommendationRefresh -NoMediaPrompt -NoOpenReport -ExportDirectory "$auditorRoot\CustomReview"
+```
+
+## Requirements and output
+
+Windows with **Windows PowerShell 5.1 or later** and a local Steam installation. No separate runtimes, cloud accounts, or internet connection are needed for the offline scanner.
+
+| Generated file | Purpose |
+|---|---|
+| `Reports/SteamLibraryAudit_Latest.json` | Structured findings and history |
+| `Reports/SteamLibraryAudit_Viewer.html` | Local interactive viewer |
+| `Reports/SteamLibraryAudit_README.txt` | Instructions linked from the viewer |
+| `Reports/SteamLibraryAudit_Latest.html` | Optional legacy report |
+| `Reports/SteamLibraryAudit_Latest.csv` | Optional CSV export |
+| `Reports/ScanLogs/` | Timestamped local diagnostic traces |
+| `Program/Working/update-stage-history.json` | Historical logical update staging maxima |
+| `Program/Working/DriveMedia/` | Local unresolved-drive choices, keyed by hashed hardware identity |
+| `Program/Working/storage-placement.local.json` | Optional public requirements cache |
+
+The viewer has an overall health score, per-library details, consolidated repeated-game rows, filters, sortable findings, action steps, storage-placement suggestions, and historical events. The viewer does not need a web server. Legacy HTML and CSV retain the original finding metrics; the interactive viewer includes the combined recommendation layer. Reports and traces can contain local paths and game inventory. Inspect before sharing; do not distribute your Reports or Program/Working folders.
+
+**Interpret results conservatively.** A file timestamp cannot prove which Steam copy launches; missing drives do not imply drive failure; an unknown SSD requirement is not a recommendation to use HDD; and files marked CLEANUP can still contain saves, mods or other personal content. The health score is a triage score, **not hardware SMART health**.
+
+## License and permitted use
+
+Copyright (c) 2026 robbins123456-svg.
+
+Distributed under the included [Steam Library Health Auditor Freeware License (2026 Edition)](LICENSE), **not MIT or an open-source license**.
+
+- Free to use for personal work or internal business operations.
+- Paid hands-on consulting using the tool on a customer's computer is allowed without selling or providing the program itself.
+- Private modifications and internal deployment are allowed.
+- **No selling, external redistribution (including unchanged free copies), rebranding, or repackaging** without separate written permission. Direct others to the official distribution source for their own copy.
+
+See the full packaged `LICENSE.txt` (repository `LICENSE`) for the authoritative terms. Repositories or copies previously lawfully released under other licenses may have separate permissions.
+
+## Release status
+
+**v4.5.5-rc.2 — pre-release / active development.** The previous checkpoint passed the Windows regression runner, including theme and section-highlight assertions. Live cleanup-summary validation passed earlier. The section highlights, browser appearance and final packaged acceptance still require validation. This software may contain defects, incomplete recommendations, and changing behavior. Development continues. The original development repository, reports, validation data and internal history are private and **are not part of the user download**.
+
+For user-facing technical details see the `Documentation` folder in the ZIP (or `Docs` in the distribution repository).
+
+### Download staging and overlapping advice
+
+Aged download staging is not proof of abandonment. Nonzero or unmeasured staging requires REVIEW; use Steam Downloads to resume, cancel, retry, or verify. Measured zero-byte staging remains IGNORE. A recovery finding for an exact conditional duplicate with a registered retained installation is reconciled to REVIEW, not an instruction to reinstall a redundant copy.
+
+### Steam update/integrity concerns
+
+Steam update/integrity concerns are now VERIFY findings when recent recognized Steam content-log failure evidence can be attributed to a unique current staging path, or a uniquely registered local manifest marks files missing/corrupt. The auditor reads at most 30,000 lines each from current and previous local content logs; recognized errors from the past 30 days are superseded by a later retry or explicit clean completion. Manifest-only flags do not require a log. This is Steam-reported evidence, not independent file hashing or physical disk diagnosis. Logs and flags may be incomplete; absence of a finding does not establish integrity. Raw Steam logs are not exported. VERIFY update concerns are shown separately from recoverable installs; no removal is recommended.
+
+### Unified health scoring
+
+Health scoring method 2 measures operational readiness, not physical disk health. Overall and per-library scores use the same five deduction categories: unavailable/invalid libraries, installation/update integrity and recovery, unresolved tracking/review (size and count, not proof of waste), confirmed cleanup, and free-space/update reserve (8 points below reserve, 15 critical, up to 30 overall; shared volumes counted once). Minor review paths under 25 MiB have a bounded count contribution. IGNORE and unknown capacity/media are not faults. Exact duplicate paths and overlapping duplicate groups are deduplicated; conditional cleanup is not scored again as confirmed waste. The viewer exposes deductions; history preserves method 1 results without drawing a trend or claiming health change across the method boundary. Normal active staging is not yet reliably distinguishable from uncertain staging; REVIEW remains conservative.
+
+### Steam-managed shared data
+
+Exact unregistered Steam-managed shared folders (Steam Controller Configs, Steamworks Shared, _CommonRedist) are excluded from untracked-game findings and game-folder counts; a matching install manifest takes precedence. Similar names and broad prefixes are not excluded. Manifest quoted values now preserve escaped quotes, backslashes and Unicode, and top-level AppState fields do not accidentally match nested keys. This is not a full validation of malformed Steam metadata.

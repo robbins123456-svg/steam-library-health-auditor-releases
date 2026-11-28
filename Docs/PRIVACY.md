@@ -1,0 +1,51 @@
+# Privacy and support reports
+
+Revision: 2026-11-27 — pre-release
+
+Steam Library Health Auditor is maintained by robbins123456-svg. The software is local-first: it does not automatically upload audits, support reports or telemetry. This notice describes the software and the maintainer's support-handling commitments. Private diagnostic intake is not available until the remaining privacy and operational readiness checks are completed.
+
+## Local data and optional network activity
+
+The auditor reads Steam installation metadata, filesystem evidence and Windows storage information to produce its reports. It stores reports, history, diagnostic logs, support-attempt records, preferences and caches on your computer. These may include installation paths, game titles and AppIDs, disk information and other identifying details. Browser appearance and section-order preferences may be stored by your browser. You control these local files; deleting them may remove useful history or settings. The maintainer does not receive them merely because you run an audit.
+
+Two distinct optional network activities exist:
+
+- Steam requirements lookup: after your choice to enable monthly refresh, or a separately approved manual refresh, installed game AppIDs are sent to Steam to obtain public requirements. Steam may receive normal connection metadata, such as IP address. No Steam credentials or local installation paths are included in these requests. Settings lets you disable future monthly lookups; an offline audit remains available.
+- Application update check: the manual check and separately approved downloads contact GitHub for public release metadata and assets. GitHub and its delivery infrastructure may receive normal connection metadata. The updater does not send your audit inventory, report or support ZIP, and does not run in the background. The public endpoint may be unavailable before publication.
+- Contact Support: choosing a webmail compose option opens the selected provider in your default browser with the project address, tool version and a generic message template. No account discovery, diagnostic data or attachments are included. The provider may receive normal connection metadata; you decide whether to send the message. A clipboard option works without a network request.
+
+Steam, GitHub and any email or file-delivery provider process information under their own applicable terms and privacy notices. See https://store.steampowered.com/privacy_agreement/ and https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement.
+
+## Optional support reports
+
+Creating a support ZIP is a local action, not consent to send it. Basic is the default and is designed to exclude game titles, AppIDs, actual paths, account identifiers and unique hardware identifiers. It can include version, audit outcome, phase, duration and aggregate counts. Detailed can add game titles, AppIDs, anonymous library labels and relative paths. Full can add selected findings with full paths, storage information and auditor-generated trace text. Customize allows you to select individual categories and an optional comment. All support export levels exclude explicit account identifier and unique hardware identifier fields. Recognizable Steam account identifiers (including SteamID64, labelled account IDs, Steam2/3 and account-specific userdata paths), credential patterns, email addresses and labelled device identifiers are screened from optional free text; standard Windows profile folder names are masked in Full and Custom evidence. A field or entire trace may be omitted rather than risk disclosure. Game AppIDs are not account IDs and remain selectable. Screening is not guaranteed anonymization or redaction: arbitrary unlabelled values, custom paths and other personal text may still be present. These protections apply to support ZIPs, not the private local audit report used to locate files.
+
+Review the exact preview and the contents before sharing. Do not provide passwords, tokens, Steam credentials, saves, unrelated personal information or another person's data without authority. Use the least detailed report necessary. Do not post diagnostic ZIPs or identifying report excerpts in public issues or discussions.
+
+## Support availability and voluntary submissions
+
+The dedicated support and privacy contact is steamlibraryhealthauditor@gmail.com. The planned private delivery method is an individual Dropbox File Request sent by the maintainer for a specific case. Diagnostic intake is not yet open; keep reports local until the maintainer explicitly requests them after the remaining readiness checks. Do not attach diagnostic reports to unsolicited emails. The maintainer will tell you what information is needed and why before requesting it.
+
+Initial diagnostic file intake, once opened, is limited to users located in the United States. Software availability and general, non-sensitive support are not restricted by this intake policy. Users outside the United States should not send diagnostic files or identifying technical evidence; international diagnostic intake may be expanded after the applicable legal and provider requirements have been assessed. This does not limit your right to contact the maintainer about privacy or exercise applicable rights.
+
+The maintainer will use contact details, case correspondence and submitted evidence to respond to your request, investigate faults and improve the auditor. Support is voluntary; you can use the software without submitting a report. If an eligible user chooses to provide additional information, only evidence reasonably necessary for the stated support, troubleshooting or software-improvement purpose will be requested, examined or retained. Unnecessary or unsolicited material will not be used for unrelated purposes and will be deleted promptly, subject to applicable legal obligations. Voluntary sharing does not waive privacy rights or authorize additional disclosures. Report contents will not be sold, publicly posted, used for advertising or shared with other people except as necessary to deliver support through the disclosed providers or as required by law. Identifiable submissions will not be forwarded to external diagnostic services or online AI tools without your separate, explicit permission.
+
+The intended lawful basis for necessary support handling, where applicable, is legitimate interests in responding to requested support and diagnosing software issues, subject to an assessment of necessity and your rights. Separate optional disclosures requiring consent will be requested separately. The maintainer will confirm applicable lawful bases and safeguards before opening intake. Consent to creating a local ZIP is not consent to online processing.
+
+Support handling by the maintainer is based in the United States. The dedicated inbox uses Gmail and requested diagnostic files use Dropbox Basic. These providers may process information internationally and have their own privacy and retention practices: https://policies.google.com/privacy and https://www.dropbox.com/privacy. International general support and privacy correspondence may also be processed in the United States or other provider locations. Before opening diagnostic intake, applicable obligations and provider arrangements will be assessed; international diagnostic intake will not be expanded without the necessary safeguards. No blanket waiver of regional rights is requested.
+
+## Retention, security and deletion
+
+The maintainer will acknowledge receipt, provide a case reference, explain how the evidence was used, and confirm deletion of the submitted package and working copies under the maintainer's control. Submitted evidence and working copies will be deleted promptly once evaluation for the stated purpose is complete and they are no longer necessary. The operational target is no later than 30 days after case closure or 90 days from receipt, whichever occurs first, unless a separately agreed, necessary and lawful retention exception applies. Permission must be obtained before retaining material beyond 90 days from receipt. Any necessary retention required by law will be explained where permitted. If identifiable evidence is needed for longer, the maintainer will identify the evidence, purpose and retention period and request your agreement unless another legal requirement applies. Non-identifying conclusions and software fixes may be retained.
+
+The maintainer will restrict access to support material, use reasonable security appropriate to its sensitivity, minimize copies, and follow applicable breach notification obligations. Deletion confirmations will identify any agreed retained data and limitations, such as provider backups outside the maintainer's direct control. The application does not itself manage case records or remote deletion.
+
+## Privacy requests and regional rights
+
+You may contact steamlibraryhealthauditor@gmail.com to request access, correction, deletion or a copy of your submitted personal information, raise a privacy concern, or withdraw consent for optional processing. Where applicable, you may also request restriction, object to processing (including processing based on legitimate interests), or exercise portability rights. The maintainer will respond within applicable legal time limits and may need to verify your identity without collecting unnecessary information. Withdrawal does not affect processing already lawfully carried out. Some rights have legal exceptions.
+
+If applicable, you may complain to your local data protection authority, including the UK Information Commissioner's Office (https://ico.org.uk/) or the relevant EU/EEA supervisory authority. Nothing in this notice or the software license waives rights that cannot lawfully be restricted. Regional legal obligations may require additional disclosures or safeguards before support is offered.
+
+## Changes
+
+Material changes to this notice will be published with the official distribution before they apply to new processing. Previously submitted information will not be repurposed contrary to the original commitments without an appropriate lawful basis and any required notice or permission.
