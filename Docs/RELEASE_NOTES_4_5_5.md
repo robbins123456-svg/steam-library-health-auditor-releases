@@ -2,6 +2,12 @@
 
 **Status: in-progress release candidate, not a stable 1.0 product.** The application is evolving and findings must be independently reviewed before manual cleanup.
 
+## About Steam Library Health Auditor
+
+A free, portable Windows utility for inspecting Steam libraries, identifying potential duplicate installations and leftover files, checking library availability and update concerns, and reviewing SSD/HDD placement and storage capacity. It produces a local interactive report and never automatically changes Steam or game files. Results are advisory; confirm findings and preserve important files before acting.
+
+[Official downloads](https://github.com/robbins123456-svg/steam-library-health-auditor-releases/releases) — download the ZIP under Assets, extract it, then launch `Start Here.bat`.
+
 ## RC3 changes
 
 Documentation consistency and version identity update following the first public RC2 pre-release. The menu, support export and updater behavior are unchanged. Public guides now describe all startup options, manual update consent, correct download staging policy, support contact and the official download location. RC3 provides the next published version for a live RC2-to-RC3 upgrade test.
@@ -71,7 +77,7 @@ The **development repository stays private**. Obtain the audited ZIP and matchin
 
 ## Acceptance status
 
-The preceding RC2 implementation passed 231 Windows PowerShell regression checks and 11 interactive acceptance checks in a fresh extracted package, including a live audit and viewer, webmail/clipboard, Custom preview and creation, and updater consent/failure handling. Independent exact-current-package testing and successful public-endpoint retrieval/installation remain unverified. This is a pre-release, not a stable release.
+The preceding RC2 implementation passed 231 Windows PowerShell regression checks and 11 interactive acceptance checks in a fresh extracted package, including a live audit and viewer, webmail/clipboard, Custom preview and creation, and updater consent/failure handling. RC3 subsequently passed 233 regression tests, six final interactive checks, and the live RC2-to-RC3 upgrade, including eight migration checks and a successful rollback launch. Independent exact-current-package testing remains outstanding. This is a pre-release, not a stable release.
 
 USB connection speed assessment, broader launcher support and assisted maintenance are outside this candidate's scope. The scanner does not benchmark drives or provide SMART diagnostics.
 
