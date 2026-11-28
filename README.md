@@ -35,7 +35,7 @@ Steam Library Health Auditor is a portable Windows utility that examines your St
 
 No GitHub account is needed for the public download. Internet access is optional for the audit itself. Application updates are available from option 7 with explicit approval.
 
-**Current release: v4.5.5-rc.3 — public pre-release.** This is not a finished 1.0 release. The current build passed 233 automated regression tests and hands-on acceptance, including a live RC2-to-RC3 upgrade with preserved settings and report history. Independent current-build testing is still outstanding.
+**Current release: v4.5.5-rc.3 — WORK IN PROGRESS / PRE-RELEASE** (publicly available). This is not a finished 1.0 release. The current build passed 233 automated regression tests and hands-on acceptance, including a live RC2-to-RC3 upgrade with preserved settings and report history. Independent current-build testing is still outstanding.
 
 ---
 
