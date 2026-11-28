@@ -1,6 +1,6 @@
 # Steam Library Health Auditor
 
-**v4.5.5-rc.2 — WORK IN PROGRESS / PRE-RELEASE**
+**v4.5.5-rc.3 — WORK IN PROGRESS / PRE-RELEASE**
 
 A read-only Windows diagnostic tool for Steam library installations. It scans library and manifest evidence, identifies things to review, estimates health, and creates a local interactive HTML report. **This is an in-progress release candidate, not a stable or completed 1.0 release.** Results are advisory, may contain mistakes, and must be checked before any manual cleanup.
 
@@ -16,7 +16,7 @@ This tool is developed with AI assistance. I set the goals and guide development
 ## What it does
 
 - Locates registered Steam libraries and flags inaccessible drives.
-- Reports game-sized untracked folders, orphaned manifests, remnants, abandoned downloads, and other findings.
+- Reports game-sized untracked folders, orphaned manifests, remnants, uncertain download staging, and other findings.
 - Identifies possible duplicate installations, showing per-copy sizes, recent file-write evidence and source-library paths **without claiming which copy is active or safe to delete**.
 - Classifies findings as **VERIFY**, **REVIEW**, **CLEANUP**, or **IGNORE**, with guidance rather than automatic changes.
 - Tracks scan history and significant changes in a collapsible, reorderable local report with System, Light and Dark appearance.
@@ -33,7 +33,7 @@ The audit is local-first. Optional Steam requirements lookups and manual applica
 
 Installed-folder size measurements can run concurrently across distinct mapped disks (up to four workers, one per disk). Ambiguous mappings and failed worker measurements fall back to sequential sizing. Use `Program\Run_Audit.ps1 -SequentialScan` in PowerShell to disable parallel sizing for troubleshooting.
 
-**Official distribution only:** When the pre-release is published, download `SteamLibraryHealthAuditor.zip` from the project's *official GitHub Releases page*. Do not obtain copies from third-party mirrors or receive repackaged copies. An official link and SHA-256 checksum will accompany the public release. **This candidate has not yet been published.**
+**Official distribution only:** Obtain `SteamLibraryHealthAuditor.zip` and its matching `SHA256SUMS.txt` from the [official GitHub Releases page](https://github.com/robbins123456-svg/steam-library-health-auditor-releases/releases) when the desired release is available. Do not obtain repackaged copies or third-party mirrors. The checksum detects mismatches; it is not an independent publisher signature.
 
 1. Extract the ZIP to a folder of your choosing, for example `C:\Tools\Steam Library Health Auditor`.
 2. Double-click **`Start Here.bat`** and press Enter or choose 1.
@@ -41,6 +41,20 @@ Installed-folder size measurements can run concurrently across distinct mapped d
 4. Open the generated `Reports\SteamLibraryAudit_Viewer.html` if it does not open automatically.
 
 The audit does **not** delete, move, repair, verify, or rewrite Steam/game files. It creates or updates its own reports under `Reports` and preference/cache files under `Program/Working`, unless you choose a different report folder.
+
+### Start Here menu
+
+| Menu | Action |
+|---|---|
+| 1 or Enter | Run library audit; on first audit, choose whether to enable monthly Steam requirements refresh. |
+| 2 | Refresh game storage recommendations; requires an existing audit and separate approval. Run another audit afterward. |
+| 3 | Open latest audit report. |
+| 4 | Create a local support report (Basic, Detailed, Full or Customize). |
+| 5 | Settings — enable or disable future monthly Steam requirements checks without scanning. |
+| 6 | Help — open the quick-start README. |
+| 7 | Check for auditor application updates — manual check, separate download and install approvals. |
+| 8 | Contact Support — Gmail, Outlook.com/Hotmail, default mail application or copyable template. |
+| 0 or Q | Exit. |
 
 ### Reading the report
 
@@ -66,7 +80,11 @@ Use Start Here option 5 (Settings) to enable or disable monthly requirements che
 
 ### Support and application updates
 
-Option 4 creates a local Basic, Detailed, Full or customized support ZIP after preview and approval. Keep it local until verified private support intake is available; see [Privacy](Docs/PRIVACY.md). Option 7 checks the official public GitHub release endpoint only after approval; it may be unavailable before publication. Updates install alongside the old version with optional local migration, not replace it. Option 8 opens Contact Support with Gmail, Outlook.com, default mail handler or clipboard choices; no attachments or automatic sends. Custom report previews return to the selection menu; C requests separate exact ZIP approval.
+Option 4 creates a local Basic, Detailed, Full or customized support ZIP after preview and approval. Select the intended audit attempt; unavailable or overwritten linked evidence is not replaced with another audit. Custom starts with Basic defaults: toggle categories, B resets to Basic, D resets to Detailed, E edits the comment, P previews and returns to selections, C requests exact ZIP approval, and Q cancels. An incomplete preview must be completed before approval; changes invalidate the prior preview. Keep ZIPs local in `Support Reports` unless the maintainer requests a private submission after intake opens; see [Privacy](Docs/PRIVACY.md).
+
+Option 8 opens Contact Support with Gmail, Outlook.com/Hotmail, default mail handler or clipboard choices; review and send the generic email yourself. No browser selection, automatic attachments, sending or uploads. Contact is also offered after ZIP creation. The maintainer sends a case-specific Dropbox File Request only if evidence is needed and intake is available. General support is available internationally; initial diagnostic file intake is planned for US users only and is not yet open.
+
+Option 7 checks the official public GitHub release endpoint only after approval. Prereleases require a separate opt-in for each check. A failed network request or unavailable endpoint returns to the menu without installing anything. Download and install require separate approval; the checksum and package layout are validated before installation into a new sibling folder. Optional migration copies selected settings, caches and audit history, not support ZIPs or old HTML reports/traces. Run a new audit in the new folder; rollback is simply opening the previous Start Here.bat. No automatic launch or background checks.
 
 ### Run from PowerShell outside the program folder
 
@@ -80,7 +98,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$auditorRoot\Program\Run_Au
 
 ## Requirements and output
 
-Windows with **Windows PowerShell 5.1 or later** and a local Steam installation. No separate runtimes, cloud accounts, or internet connection are needed for the offline scanner.
+Windows with **Windows PowerShell 5.1** (reference runtime) and a local Steam installation. No separate runtimes, cloud accounts, or internet connection are needed for the offline scanner.
 
 | Generated file | Purpose |
 |---|---|
@@ -93,6 +111,9 @@ Windows with **Windows PowerShell 5.1 or later** and a local Steam installation.
 | `Program/Working/update-stage-history.json` | Historical logical update staging maxima |
 | `Program/Working/DriveMedia/` | Local unresolved-drive choices, keyed by hashed hardware identity |
 | `Program/Working/storage-placement.local.json` | Optional public requirements cache |
+| `Program/Working/recommendation-refresh-state.json` | Monthly requirements lookup preference and attempt history |
+| `Program/Working/SupportAttempts/` | Local audit-attempt evidence for support exports |
+| `Support Reports/` | User-approved local support ZIPs |
 
 The viewer has an overall health score, per-library details, consolidated repeated-game rows, filters, sortable findings, action steps, storage-placement suggestions, and historical events. The viewer does not need a web server. Legacy HTML and CSV retain the original finding metrics; the interactive viewer includes the combined recommendation layer. Reports and traces can contain local paths and game inventory. Inspect before sharing; do not distribute your Reports or Program/Working folders.
 
@@ -113,7 +134,7 @@ See the full packaged `LICENSE.txt` (repository `LICENSE`) for the authoritative
 
 ## Release status
 
-**v4.5.5-rc.2 — pre-release / active development.** The previous checkpoint passed the Windows regression runner, including theme and section-highlight assertions. Live cleanup-summary validation passed earlier. The section highlights, browser appearance and final packaged acceptance still require validation. This software may contain defects, incomplete recommendations, and changing behavior. Development continues. The original development repository, reports, validation data and internal history are private and **are not part of the user download**.
+**v4.5.5-rc.3 — pre-release / active development.** This documentation-focused update builds on RC2, which passed 231 automated Windows regression tests and 11 hands-on packaged acceptance checks, including the support menu, Custom preview, and update consent/failure handling. RC2 was publicly released on November 27, 2026 (Pacific time). Independent current-package verification and end-to-end updater installation are not yet established. This software may contain defects, incomplete recommendations, and changing behavior. Development continues. The original development repository, reports, validation data and internal history are private and **are not part of the user download**.
 
 For user-facing technical details see the `Documentation` folder in the ZIP (or `Docs` in the distribution repository).
 

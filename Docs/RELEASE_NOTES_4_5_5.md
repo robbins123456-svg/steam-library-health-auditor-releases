@@ -1,8 +1,12 @@
-# Steam Library Health Auditor v4.5.5-rc.2 — Work in Progress / Pre-Release
+# Steam Library Health Auditor v4.5.5-rc.3 — Work in Progress / Pre-Release
 
 **Status: in-progress release candidate, not a stable 1.0 product.** The application is evolving and findings must be independently reviewed before manual cleanup.
 
-## New in this candidate
+## RC3 changes
+
+Documentation consistency and version identity update following the first public RC2 pre-release. The menu, support export and updater behavior are unchanged. Public guides now describe all startup options, manual update consent, correct download staging policy, support contact and the official download location. RC3 provides the next published version for a live RC2-to-RC3 upgrade test.
+
+## Features retained from RC2
 
 - Read-only Steam library health scan with duplicate-installation evidence, per-copy sizes, and latest observed file-write timestamps. These are never proof of deletion safety.
 - A cleaner viewer: fixed README and overall scores, collapsed report sections, reorder by drag or up/down, browser-local saved order where supported, reset controls, and History runs displayed newest first without modifying saved history.
@@ -18,13 +22,29 @@
 - Bounded parallel sizing across mapped disks, local media detection and saved unresolved-drive choices.
 - Recommended cleanup combines high-confidence findings and verification-required duplicate/orphan advice in overview and per-library totals. Original health and history metrics stay separate; recovery/review can overlap these totals.
 
+## Startup menu
+
+| Menu | Action |
+|---|---|
+| 1 or Enter | Run library audit; on first audit, choose whether to enable monthly Steam requirements refresh. |
+| 2 | Refresh game storage recommendations; requires an existing audit and separate approval. Run another audit afterward. |
+| 3 | Open latest audit report. |
+| 4 | Create a local support report (Basic, Detailed, Full or Customize). |
+| 5 | Settings — enable or disable future monthly Steam requirements checks without scanning. |
+| 6 | Help — open the quick-start README. |
+| 7 | Check for auditor application updates — manual check, separate download and install approvals. |
+| 8 | Contact Support — Gmail, Outlook.com/Hotmail, default mail application or copyable template. |
+| 0 or Q | Exit. |
+
+Custom support reports use B/D for presets, E for comments, P for iterative exact preview, C for separate creation approval, and Q to exit. Contact Support is also offered after export. No automatic email sending, attachments or uploads. The updater requires separate consent to check, download and install; prereleases are opt-in. It preserves the previous installation and supports optional allowlisted local migration.
+
 ## Network and privacy
 
 The ordinary audit reads Steam library paths and writes its own reports and local preferences/cache under Reports and Program/Working in the extracted package (or reports to a custom output location). It does not delete, move, repair, or rewrite Steam/game files. Optional online refresh queries Steam's public Store API using only AppIDs for installed games 20 GiB or larger. No passwords, account IDs, or local file paths are sent. User preference and recommendation results remain under Program/Working.
 
 To skip online refresh for one run use `Program\Run_Audit.ps1 -NoRecommendationRefresh` in PowerShell. Use Start Here option 5 to change the persistent preference and option 2 for a separately approved manual refresh. Direct scanner invocation remains offline.
 
-The extracted package has one Start Here.bat, README.txt, LICENSE.txt, Program and Documentation; Reports and Support Reports are created as needed. Support ZIPs are local, optional and previewed before approval. Private diagnostic intake is not available yet. See [Privacy](PRIVACY.md). Manual application-update access is enabled for the pinned public GitHub endpoint, subject to explicit approval; the endpoint may be unavailable before publication. RC2 adds browser-based Contact Support with a copyable fallback, and iterative Custom support previews that return to selections before separate ZIP approval. No diagnostics are attached or transmitted.
+The extracted package has one Start Here.bat, README.txt, LICENSE.txt, Program and Documentation; Reports and Support Reports are created as needed. Support ZIPs are local, optional and previewed before approval. Private diagnostic intake is not available yet. See [Privacy](PRIVACY.md). Manual application-update access is enabled for the pinned public GitHub endpoint, subject to explicit approval; RC2 is publicly available at the official endpoint. RC2 adds browser-based Contact Support with a copyable fallback, and iterative Custom support previews that return to selections before separate ZIP approval. No diagnostics are attached or transmitted.
 
 Viewer theme and section ordering are stored by the browser when local file storage is permitted. It may not persist across browsers, file locations, or configurations that block file-page storage.
 
@@ -47,11 +67,11 @@ Conditional duplicate guidance can recognize equal-sized unregistered copies whe
 
 Copyright (c) 2026 robbins123456-svg. The package is distributed under the included **Freeware License (2026 Edition)**, not MIT. Free personal/internal-business use and paid hands-on consulting are permitted; sale and external redistribution, including unmodified free copies, are not. Refer to the included `LICENSE.txt` for full terms.
 
-The **development repository stays private**. Only the audited ZIP and approved user documentation are intended for a separate release repository, which is to remain **private until the owner explicitly authorizes publication**.
+The **development repository stays private**. Obtain the audited ZIP and matching checksum only from the [official distribution releases](https://github.com/robbins123456-svg/steam-library-health-auditor-releases/releases) when available. Development history, internal validation materials and local diagnostic data are not distributed.
 
 ## Acceptance status
 
-The preceding development checkpoint passed 226 Windows PowerShell regression checks, including the synthetic package, support exporter and updater tests. Live support acceptance was completed on the development installation. Final documentation validation, fresh extracted-package interactive acceptance, independent PC retesting and live updater verification remain outstanding. Earlier package validation does not certify this build. No publication is authorized or claimed.
+The preceding RC2 implementation passed 231 Windows PowerShell regression checks and 11 interactive acceptance checks in a fresh extracted package, including a live audit and viewer, webmail/clipboard, Custom preview and creation, and updater consent/failure handling. Independent exact-current-package testing and successful public-endpoint retrieval/installation remain unverified. This is a pre-release, not a stable release.
 
 USB connection speed assessment, broader launcher support and assisted maintenance are outside this candidate's scope. The scanner does not benchmark drives or provide SMART diagnostics.
 

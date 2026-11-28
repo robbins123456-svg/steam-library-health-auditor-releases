@@ -1,6 +1,6 @@
 ﻿# Storage Placement Advisor
 
-Status: implemented and expanded in v4.5.5-rc.1 (pre-release).
+Status: implemented in the v4.5.5-rc.3 pre-release; the original implementation order below is historical.
 
 ## Goal
 
@@ -27,7 +27,7 @@ Placement advice must not reduce a library's health score simply because a game 
 
 ## Recommendation evidence
 
-Prefer a small local AppID rules database with confidence and rationale. Normal scanning and reporting must remain fully offline. Optional consent-based network enrichment inspects published system requirements, but inferred recommendations should remain lower-confidence until validated.
+Prefer a small local AppID rules database with confidence and rationale. The direct scanner and local reporting remain offline; Start Here offers separate optional Steam lookups. Optional consent-based network enrichment inspects published system requirements, but inferred recommendations should remain lower-confidence until validated.
 
 For SSD/NVMe libraries, calculate current free space and total size of high-confidence HDD-suitable games so the viewer can show potential SSD capacity recovery.
 
@@ -66,7 +66,7 @@ Add a dedicated Storage Placement section with:
 
 The viewer should make clear that the user performs any move through Steam.
 
-## Implementation order
+## Original implementation order (historical)
 
 1. Add regression fixtures for disk mapping, save-only residuals, and destination collisions.
 2. Add physical-disk/library mapping to scanner output.
@@ -79,7 +79,7 @@ The viewer should make clear that the user performs any move through Steam.
 
 ## Done criteria
 
-The feature is ready when disk/library mapping is reliable or explicitly unknown, save-only and mod-only stale folders are never presented as obviously disposable, known SSD-required/preferred games are distinguished from HDD-suitable games, potential SSD recovery is computed without affecting health scoring, destination collisions are surfaced before a recommended move, and all behavior remains read-only and Windows PowerShell 5.1 compatible.
+The feature is ready when disk/library mapping is reliable or explicitly unknown, save-only and mod-only stale folders are never presented as obviously disposable, known SSD-required/preferred games are distinguished from HDD-suitable games, potential SSD recovery is computed without penalizing the storage medium (method 2 separately scores capacity reserve), destination collisions are surfaced before a recommended move, and all behavior remains read-only and Windows PowerShell 5.1 compatible.
 
 ## Implemented mapping and rule contract
 

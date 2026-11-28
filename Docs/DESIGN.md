@@ -55,6 +55,14 @@ Legacy single-file HTML and CSV output remain optional compatibility paths.
 - `JsonExport.psm1` — JSON schema serialization and viewer generation
 - `Html.psm1` / `Reporting.psm1` — console and legacy HTML reporting support
 
+## Startup and optional network actions
+
+The portable package launches through Start Here.bat and Program/Start-Here.ps1. StartMenu maps Enter/1 to audit, 2 to separately approved Steam requirements refresh, 3 to latest report, 4 to local support export, 5 to monthly refresh settings, 6 to quick-start help, 7 to manual application updates, 8 to Contact Support, and 0/Q to exit. PackageLayout resolves local folders relative to the program, not the shell's working directory.
+
+The direct scanner remains offline. RecommendationSchedule persists monthly Steam lookup choices and attempt state. ApplicationUpdate checks the pinned official GitHub release endpoint only after consent; prerelease selection is opt-in, downloads are bounded and checked against the release SHA-256 and exact layout, and installation requires separate approval into a new sibling folder. Optional migration copies allowlisted local settings/cache/history; no game files, support reports, old HTML or traces are migrated. No background checks or automatic launch.
+
+SupportReport builds screened, local-only ZIP previews linked to the selected audit attempt. Custom P returns to selections, C requires affirmative approval of the exact preview, and changed inputs invalidate it. StartMenu Contact Support opens a generic draft in Gmail/Outlook.com or the default mail handler, or copies a template. No automatic attachments, sends or uploads. Private diagnostic intake is not yet open.
+
 ## Finding model
 
 A finding represents one observed condition and includes, where applicable:
