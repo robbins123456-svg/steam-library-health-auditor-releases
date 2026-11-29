@@ -4,9 +4,16 @@
 
 Free for personal and internal business use · Windows · Read-only audit · Work in progress
 
-[![Download Steam Library Health Auditor](https://img.shields.io/badge/Download-Steam_Library_Health_Auditor-2ea44f?style=for-the-badge)](https://github.com/robbins123456-svg/steam-library-health-auditor-releases/releases)
+[![Download Steam Library Health Auditor](https://img.shields.io/badge/Download-Steam_Library_Health_Auditor-2ea44f?style=for-the-badge)](https://github.com/robbins123456-svg/steam-library-health-auditor-releases/releases/download/v4.5.5-rc.3/SteamLibraryHealthAuditor.zip)
 
-**[Official downloads and release notes](https://github.com/robbins123456-svg/steam-library-health-auditor-releases/releases)** · [Quick start](#download-and-run) · [Screenshots](#screenshots) · [Privacy and support](Docs/PRIVACY.md)
+**Current version: v4.5.5-rc.3 — Pre-release**
+
+[Release notes and previous versions](https://github.com/robbins123456-svg/steam-library-health-auditor-releases/releases) · [SHA256 checksum](https://github.com/robbins123456-svg/steam-library-health-auditor-releases/releases/download/v4.5.5-rc.3/SHA256SUMS.txt) · [Quick start](#download-and-run) · [Screenshots](#screenshots) · [Privacy and support](Docs/PRIVACY.md)
+
+> [!IMPORTANT]
+> Use the download button above to obtain the application. Do not use GitHub's **Code → Download ZIP** button, as that downloads repository documentation rather than the application.
+>
+> Extract the downloaded application ZIP and double-click **Start Here.bat** to begin. No installation or GitHub account is required.
 
 ## At a glance
 
