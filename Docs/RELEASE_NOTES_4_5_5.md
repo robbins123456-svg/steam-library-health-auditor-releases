@@ -1,4 +1,4 @@
-# Steam Library Health Auditor v4.5.5-rc.4 — Work in Progress / Pre-Release
+# Steam Library Health Auditor v4.5.5-rc.5 — Work in Progress / Pre-Release
 
 **Status: in-progress release candidate, not a stable 1.0 product.** The application is evolving and findings must be independently reviewed before manual cleanup.
 
@@ -8,7 +8,18 @@ A free, portable Windows utility for inspecting Steam libraries, identifying pot
 
 [Official downloads](https://github.com/robbins123456-svg/steam-library-health-auditor-releases/releases) — download the ZIP under Assets, extract it, then launch `Start Here.bat`.
 
-## RC4 changes
+## RC5 changes
+
+- Verified updates from RC5 onward activate internally at the existing location. The original Start Here.bat and desktop shortcut remain valid.
+- A verified candidate menu readiness check precedes activation. Interrupted staging can be retried if its contents exactly match the approved archive. Concurrent packaged audit/refresh/support operations prevent activation.
+- Reports, settings, caches, logs and support evidence remain in their original shared locations. Choose whether to retain the outgoing version for rollback (default yes); Settings supports restore and removal. One managed rollback generation is retained after successful cleanup, plus the fixed initial bootstrap seed. Unsafe, changed or unexpected files stop cleanup.
+- Choose whether to start the new version after activation. The previous menu exits either way.
+- Updater path checks now distinguish available Windows Cloud Files objects from unsupported links and unavailable placeholders. Cloud sync is not a guarantee of atomic remote updates; use an ordinary local folder if a provider blocks the operation.
+- No changes to Steam ownership classification or health-scoring logic.
+
+**Upgrading from RC3 or RC4:** those releases still contain the old side-by-side updater. On an ordinary local installation it can install RC5 in a new sibling folder and optionally copy its allowlisted settings, caches and latest audit history. Open the new RC5 Start Here.bat and update your shortcut once. Alternatively extract the official verified RC5 ZIP into a new ordinary local folder. If the older updater refuses a linked/OneDrive path, use this manual extraction route; do not bypass path validation. Keep the old installation until you have confirmed the new one and preserved any reports, support evidence and settings you need. The stable-path updater applies to subsequent updates from RC5 or newer. Locally available Cloud Files paths are checked conservatively; a normal non-synchronized writable folder is recommended when cloud paths are unavailable or locked.
+
+## RC4 changes retained
 
 - Support export works with locally available Windows Cloud Files objects, including tested OneDrive paths. Unsupported links, ambiguous paths and unavailable cloud objects are refused. Cloud synchronization may independently upload local reports; use a non-synchronized folder for private storage.
 - The initial menu accepts Enter to start an audit; after returning to the menu, select 1 explicitly. A competing normal audit launcher in the same installation is refused rather than queued.
@@ -42,19 +53,19 @@ A free, portable Windows utility for inspecting Steam libraries, identifying pot
 | 2 | Refresh game storage recommendations; requires an existing audit and separate approval. Run another audit afterward. |
 | 3 | Open latest audit report. |
 | 4 | Create a local support report (Basic, Detailed, Full or Customize). |
-| 5 | Settings — enable or disable future monthly Steam requirements checks without scanning. |
+| 5 | Settings — monthly Steam requirements preference and previous-version backup restore/removal. |
 | 6 | Help — open the quick-start README. |
 | 7 | Check for auditor application updates — manual check, separate download and install approvals. |
 | 8 | Contact Support — Gmail, Outlook.com/Hotmail, default mail application or copyable template. |
 | 0 or Q | Exit. |
 
-Custom support reports use B/D for presets, E for comments, P for iterative exact preview, C for separate creation approval, and Q to exit. Contact Support is also offered after export. No automatic email sending, attachments or uploads. The updater requires separate consent to check, download and install; prereleases are opt-in. It preserves the previous installation and supports optional allowlisted local migration.
+Custom support reports use B/D for presets, E for comments, P for iterative exact preview, C for separate creation approval, and Q to exit. Contact Support is also offered after export. No automatic email sending, attachments or uploads. The updater requires separate consent to check, download and install; prereleases are opt-in. From RC5 it preserves the installation location and local data; optional application rollback is managed in Settings.
 
 ## Network and privacy
 
 The ordinary audit reads Steam library paths and writes its own reports and local preferences/cache under Reports and Program/Working in the extracted package (or reports to a custom output location). It does not delete, move, repair, or rewrite Steam/game files. Optional online refresh queries Steam's public Store API using only AppIDs for installed games 20 GiB or larger. No passwords, account IDs, or local file paths are sent. User preference and recommendation results remain under Program/Working.
 
-To skip online refresh for one run use `Program\Run_Audit.ps1 -NoRecommendationRefresh` in PowerShell. Use Start Here option 5 to change the persistent preference and option 2 for a separately approved manual refresh. Direct scanner invocation remains offline.
+To skip online refresh for one run, resolve the active Program directory with `Get-AuditorActiveProgramDirectory` from the original ApplicationUpdate module and run its `Run_Audit.ps1 -NoRecommendationRefresh` in Windows PowerShell. Use Start Here option 5 to change the persistent preference and option 2 for a separately approved manual refresh. Direct scanner invocation remains offline.
 
 The extracted package has one Start Here.bat, README.txt, LICENSE.txt, Program and Documentation; Reports and Support Reports are created as needed. Support ZIPs are local, optional and previewed before approval. Private diagnostic intake is not available yet. See [Privacy](PRIVACY.md). Manual application-update access is enabled for the pinned public GitHub endpoint, subject to explicit approval; The official endpoint lists published releases. Previous candidates added browser-based Contact Support with a copyable fallback, and iterative Custom support previews that return to selections before separate ZIP approval. No diagnostics are attached or transmitted.
 
@@ -86,7 +97,7 @@ The **development repository stays private**. Obtain the audited ZIP and matchin
 
 ## Acceptance status
 
-The feature-complete engineering build passed 247 Windows PowerShell regression checks, including support privacy, report provenance and path safety. Hands-on testing of earlier internal builds covered local and OneDrive installations, nine placeholder game titles, staging associations and recent historical support exports. Final versioned package and RC3-to-RC4 updater acceptance are separate checks. This is a pre-release, not a stable release.
+The integrated engineering build passed 270 Windows PowerShell regression checks, including verified internal staging, activation, rollback, backup rotation and synthetic scans sharing the same report history. Final versioned package and interactive acceptance are separate checks. This is a pre-release; cloud-provider synchronization and interrupted updates may still require manual recovery.
 
 USB connection speed assessment, broader launcher support and assisted maintenance are outside this candidate's scope. The scanner does not benchmark drives or provide SMART diagnostics.
 

@@ -84,7 +84,7 @@ Steam Library Health Auditor is a portable Windows utility that examines your St
 
 No GitHub account is needed for the public download. Internet access is optional for the audit itself. Application updates are available from option 7 with explicit approval.
 
-**v4.5.5-rc.4 — WORK IN PROGRESS / PRE-RELEASE.** The feature-complete engineering build passed 247 Windows PowerShell regression checks, including support privacy, report provenance and path safety. Hands-on testing of earlier internal builds covered local and OneDrive installations, nine placeholder game titles, staging associations and recent historical support exports. Final versioned package and RC3-to-RC4 updater acceptance are separate checks. See the official releases page for published builds.
+**v4.5.5-rc.5 — WORK IN PROGRESS / PRE-RELEASE.** The integrated engineering build passed 270 Windows PowerShell regression checks, including verified internal staging, activation, rollback, backup rotation and synthetic scans sharing the same report history. Final versioned package and interactive acceptance are separate checks. This is a pre-release; cloud-provider synchronization and interrupted updates may still require manual recovery. See the official releases page for published builds.
 
 ---
 
@@ -112,7 +112,7 @@ The audit is local-first. Optional Steam requirements lookups and manual applica
 
 **Performance recommendation:** Pause Steam downloads, installations and updates before starting the audit, especially when a mechanical hard drive (HDD) is in use. Concurrent Steam disk activity can substantially increase scan time. Resume downloads after the audit finishes. The auditor does not pause or alter Steam itself.
 
-Installed-folder size measurements can run concurrently across distinct mapped disks (up to four workers, one per disk). Ambiguous mappings and failed worker measurements fall back to sequential sizing. Use `Program\Run_Audit.ps1 -SequentialScan` in PowerShell to disable parallel sizing for troubleshooting.
+Installed-folder size measurements can run concurrently across distinct mapped disks (up to four workers, one per disk). Ambiguous mappings and failed worker measurements fall back to sequential sizing. Use the active `Run_Audit.ps1` with `-SequentialScan` in PowerShell to disable parallel sizing for troubleshooting.
 
 **Official distribution only:** Obtain `SteamLibraryHealthAuditor.zip` and its matching `SHA256SUMS.txt` from the [official GitHub Releases page](https://github.com/robbins123456-svg/steam-library-health-auditor-releases/releases) when the desired release is available. Do not obtain repackaged copies or third-party mirrors. The checksum detects mismatches; it is not an independent publisher signature.
 
@@ -131,7 +131,7 @@ The audit does **not** delete, move, repair, verify, or rewrite Steam/game files
 | 2 | Refresh game storage recommendations; requires an existing audit and separate approval. Run another audit afterward. |
 | 3 | Open latest audit report. |
 | 4 | Create a local support report (Basic, Detailed, Full or Customize). |
-| 5 | Settings — enable or disable future monthly Steam requirements checks without scanning. |
+| 5 | Settings — monthly Steam requirements preference and previous-version backup restore/removal. |
 | 6 | Help — open the quick-start README. |
 | 7 | Check for auditor application updates — manual check, separate download and install approvals. |
 | 8 | Contact Support — Gmail, Outlook.com/Hotmail, default mail application or copyable template. |
@@ -165,16 +165,24 @@ Option 4 creates a local Basic, Detailed, Full or customized support ZIP after p
 
 Option 8 opens Contact Support with Gmail, Outlook.com/Hotmail, default mail handler or clipboard choices; review and send the generic email yourself. Webmail opens in your default browser; no automatic attachments, sending or uploads. Contact is also offered after ZIP creation. The maintainer sends a case-specific Dropbox File Request only if evidence is needed and intake is available. General support is available internationally; initial diagnostic file intake is planned for US users only and is not yet open.
 
-Option 7 checks the official public GitHub release endpoint only after approval. Prereleases require a separate opt-in for each check. A failed network request or unavailable endpoint returns to the menu without installing anything. Download and install require separate approval; the checksum and package layout are validated before installation into a new sibling folder. Optional migration copies selected settings, caches and audit history, not support ZIPs or old HTML reports/traces. Run a new audit in the new folder; rollback is simply opening the previous Start Here.bat. No automatic launch or background checks.
+Option 7 checks the official public GitHub release endpoint only after approval, with separate prerelease opt-in, download and installation approvals. Starting with RC5, verified updates are staged in internal version folders and activated at the existing installation location. Keep using the same Start Here.bat or desktop shortcut. Settings, reports, caches, logs and support ZIPs remain in place. Retaining a previous-version rollback backup is optional (default yes); Settings can restore or remove it. Older managed backups are retired after successful activation when safe. The initial package remains as a fixed bootstrap seed. After activation, the old menu exits and offers to open the new version; declining launch does not undo the update. No automatic audit, background checks or diagnostic uploads.
+
+**Upgrading from RC3 or RC4:** those releases still contain the old side-by-side updater. On an ordinary local installation it can install RC5 in a new sibling folder and optionally copy its allowlisted settings, caches and latest audit history. Open the new RC5 Start Here.bat and update your shortcut once. Alternatively extract the official verified RC5 ZIP into a new ordinary local folder. If the older updater refuses a linked/OneDrive path, use this manual extraction route; do not bypass path validation. Keep the old installation until you have confirmed the new one and preserved any reports, support evidence and settings you need. The stable-path updater applies to subsequent updates from RC5 or newer. Locally available Cloud Files paths are checked conservatively; a normal non-synchronized writable folder is recommended when cloud paths are unavailable or locked.
 
 ### Run from PowerShell outside the program folder
+
+After a stable-path update, resolve the active Program directory before invoking advanced scripts; the root Program directory is the bootstrap seed and may be an older version. Prefer Start Here.bat for ordinary use.
 
 ```powershell
 $auditorRoot = 'C:\Tools\Steam Library Health Auditor'
 & "$auditorRoot\Start Here.bat"
 
+# Resolve the active payload in Windows PowerShell 5.1 (allow local script execution).
+Import-Module "$auditorRoot\Program\Source\Modules\ApplicationUpdate.psm1" -ErrorAction Stop
+$activeProgram = Get-AuditorActiveProgramDirectory -InstallationRoot $auditorRoot
+
 # Completely offline, no browser launch, use a custom report folder:
-powershell -NoProfile -ExecutionPolicy Bypass -File "$auditorRoot\Program\Run_Audit.ps1" -NoRecommendationRefresh -NoMediaPrompt -NoOpenReport -ExportDirectory "$auditorRoot\CustomReview"
+powershell -NoProfile -ExecutionPolicy Bypass -File "$activeProgram\Run_Audit.ps1" -NoRecommendationRefresh -NoMediaPrompt -NoOpenReport -ExportDirectory "$auditorRoot\CustomReview"
 ```
 
 ## Requirements and output
@@ -215,7 +223,7 @@ See the full packaged `LICENSE.txt` (repository `LICENSE`) for the authoritative
 
 ## Release status
 
-**v4.5.5-rc.4 — pre-release / active development.** RC4 addresses tester-reported issues with support exports, cloud-synchronized installation paths, repeated audit launches, placeholder game names and historical report selection. The feature-complete engineering build passed 247 Windows PowerShell regression checks, including support privacy, report provenance and path safety. Hands-on testing of earlier internal builds covered local and OneDrive installations, nine placeholder game titles, staging associations and recent historical support exports. Final versioned package and RC3-to-RC4 updater acceptance are separate checks. This software may contain defects and incomplete recommendations. The private development repository, local reports and validation materials are not part of the download.
+**v4.5.5-rc.5 — pre-release / active development.** RC5 introduces stable-location application updates, optional managed rollback and conservative cloud-aware updater path checks. The integrated engineering build passed 270 Windows PowerShell regression checks, including verified internal staging, activation, rollback, backup rotation and synthetic scans sharing the same report history. Final versioned package and interactive acceptance are separate checks. This is a pre-release; cloud-provider synchronization and interrupted updates may still require manual recovery. The private development repository, local reports and validation materials are not part of the download.
 
 For user-facing technical details see the `Documentation` folder in the ZIP (or `Docs` in the distribution repository).
 
