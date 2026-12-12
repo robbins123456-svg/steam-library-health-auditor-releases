@@ -1,4 +1,4 @@
-# Steam Library Health Auditor v4.5.5-rc.3 — Work in Progress / Pre-Release
+# Steam Library Health Auditor v4.5.5-rc.4 — Work in Progress / Pre-Release
 
 **Status: in-progress release candidate, not a stable 1.0 product.** The application is evolving and findings must be independently reviewed before manual cleanup.
 
@@ -8,11 +8,17 @@ A free, portable Windows utility for inspecting Steam libraries, identifying pot
 
 [Official downloads](https://github.com/robbins123456-svg/steam-library-health-auditor-releases/releases) — download the ZIP under Assets, extract it, then launch `Start Here.bat`.
 
-## RC3 changes
+## RC4 changes
 
-Documentation consistency and version identity update following the first public RC2 pre-release. The menu, support export and updater behavior are unchanged. Public guides now describe all startup options, manual update consent, correct download staging policy, support contact and the official download location. RC3 provides the next published version for a live RC2-to-RC3 upgrade test.
+- Support export works with locally available Windows Cloud Files objects, including tested OneDrive paths. Unsupported links, ambiguous paths and unavailable cloud objects are refused. Cloud synchronization may independently upload local reports; use a non-synchronized folder for private storage.
+- The initial menu accepts Enter to start an audit; after returning to the menu, select 1 explicitly. A competing normal audit launcher in the same installation is refused rather than queued.
+- Archive preview supports Enter/N to advance, E to skip to the final page, and Q to cancel. Skipping does not alter ZIP contents or bypass separate approval. Full export warns when requested evidence is unavailable and asks before proceeding with a partial ZIP.
+- Recent audit attempts can retain up to three exact local report snapshots (32 MiB each). The selected report must match its original SHA256 and attempt marker. Older or unverifiable evidence is never replaced with another audit's data. Unsafe retention candidates stop rotation; historical reports already overwritten in prior releases cannot be reconstructed.
+- Placeholder game names use a valid manifest title when available, an unambiguous same-AppID manifest title, a cached Steam Store title obtained during existing approved refresh, or an explicitly labelled install-folder fallback. No extra requests are required. Display names do not determine cleanup eligibility.
+- Identifiable Steam download state and depot filenames can display an associated game title when local staging evidence agrees. Unknown associations remain unknown. This does not change finding actions, AppIDs, storage estimates or health scoring.
+- Preservation guidance distinguishes broad save-like evidence from targeted path examples. Health deduction explanations distinguish manifest concerns from update failures without changing scoring arithmetic.
 
-## Features retained from RC2
+## Features retained from previous candidates
 
 - Read-only Steam library health scan with duplicate-installation evidence, per-copy sizes, and latest observed file-write timestamps. These are never proof of deletion safety.
 - A cleaner viewer: fixed README and overall scores, collapsed report sections, reorder by drag or up/down, browser-local saved order where supported, reset controls, and History runs displayed newest first without modifying saved history.
@@ -32,7 +38,7 @@ Documentation consistency and version identity update following the first public
 
 | Menu | Action |
 |---|---|
-| 1 or Enter | Run library audit; on first audit, choose whether to enable monthly Steam requirements refresh. |
+| 1 (or Enter on initial menu entry) | Run library audit; on first audit, choose whether to enable monthly Steam requirements refresh. |
 | 2 | Refresh game storage recommendations; requires an existing audit and separate approval. Run another audit afterward. |
 | 3 | Open latest audit report. |
 | 4 | Create a local support report (Basic, Detailed, Full or Customize). |
@@ -50,7 +56,7 @@ The ordinary audit reads Steam library paths and writes its own reports and loca
 
 To skip online refresh for one run use `Program\Run_Audit.ps1 -NoRecommendationRefresh` in PowerShell. Use Start Here option 5 to change the persistent preference and option 2 for a separately approved manual refresh. Direct scanner invocation remains offline.
 
-The extracted package has one Start Here.bat, README.txt, LICENSE.txt, Program and Documentation; Reports and Support Reports are created as needed. Support ZIPs are local, optional and previewed before approval. Private diagnostic intake is not available yet. See [Privacy](PRIVACY.md). Manual application-update access is enabled for the pinned public GitHub endpoint, subject to explicit approval; RC2 is publicly available at the official endpoint. RC2 adds browser-based Contact Support with a copyable fallback, and iterative Custom support previews that return to selections before separate ZIP approval. No diagnostics are attached or transmitted.
+The extracted package has one Start Here.bat, README.txt, LICENSE.txt, Program and Documentation; Reports and Support Reports are created as needed. Support ZIPs are local, optional and previewed before approval. Private diagnostic intake is not available yet. See [Privacy](PRIVACY.md). Manual application-update access is enabled for the pinned public GitHub endpoint, subject to explicit approval; The official endpoint lists published releases. Previous candidates added browser-based Contact Support with a copyable fallback, and iterative Custom support previews that return to selections before separate ZIP approval. No diagnostics are attached or transmitted.
 
 Viewer theme and section ordering are stored by the browser when local file storage is permitted. It may not persist across browsers, file locations, or configurations that block file-page storage.
 
@@ -61,6 +67,9 @@ Drive warnings remain visible when Storage Placement is collapsed. Critical free
 Conditional duplicate guidance can recognize equal-sized unregistered copies when complete bounded inventories of relative paths, file lengths and file-write timestamps match a uniquely retained, registered installation. This is metadata equivalence only, not byte-for-byte content verification. A matching inventory must agree with the measured folder size. Inventories over 100,000 entries, unreadable paths and reparse points do not establish a match. Duplicate and orphan/residual guidance includes up to 12 relative save/mod/config path examples and a count of possible preservation items; these are name-based clues, not proof of personal data. Check external save locations and Steam userdata too. Confirm the retained installation in Steam and preserve unique data before removing anything.
 
 ## Limitations
+
+- Snapshot rotation can stop if an old snapshot is an unavailable cloud object, link or otherwise unverifiable. The latest report can still be used when its provenance verifies. Cloud compatibility is not a guarantee for all sync clients. Use an ordinary user-owned local directory; do not run elevated or in a directory writable by untrusted processes.
+- The audit launcher lock is per installation; do not run separate installations against the same custom output directory concurrently. Other game launchers are not yet supported as ownership evidence.
 
 - For best scan performance, pause Steam downloads, installations and updates, particularly on HDDs. Concurrent disk activity can significantly lengthen scans. The auditor does not change Steam's download state.
 
@@ -77,7 +86,7 @@ The **development repository stays private**. Obtain the audited ZIP and matchin
 
 ## Acceptance status
 
-The preceding RC2 implementation passed 231 Windows PowerShell regression checks and 11 interactive acceptance checks in a fresh extracted package, including a live audit and viewer, webmail/clipboard, Custom preview and creation, and updater consent/failure handling. RC3 subsequently passed 233 regression tests, six final interactive checks, and the live RC2-to-RC3 upgrade, including eight migration checks and a successful rollback launch. Independent exact-current-package testing remains outstanding. This is a pre-release, not a stable release.
+The feature-complete engineering build passed 247 Windows PowerShell regression checks, including support privacy, report provenance and path safety. Hands-on testing of earlier internal builds covered local and OneDrive installations, nine placeholder game titles, staging associations and recent historical support exports. Final versioned package and RC3-to-RC4 updater acceptance are separate checks. This is a pre-release, not a stable release.
 
 USB connection speed assessment, broader launcher support and assisted maintenance are outside this candidate's scope. The scanner does not benchmark drives or provide SMART diagnostics.
 

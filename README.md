@@ -4,16 +4,9 @@
 
 Free for personal and internal business use · Windows · Read-only audit · Work in progress
 
-[![Download Steam Library Health Auditor](https://img.shields.io/badge/Download-Steam_Library_Health_Auditor-2ea44f?style=for-the-badge)](https://github.com/robbins123456-svg/steam-library-health-auditor-releases/releases/download/v4.5.5-rc.3/SteamLibraryHealthAuditor.zip)
+[![Download Steam Library Health Auditor](https://img.shields.io/badge/Download-Steam_Library_Health_Auditor-2ea44f?style=for-the-badge)](https://github.com/robbins123456-svg/steam-library-health-auditor-releases/releases)
 
-**Current version: v4.5.5-rc.3 — Pre-release**
-
-[Release notes and previous versions](https://github.com/robbins123456-svg/steam-library-health-auditor-releases/releases) · [SHA256 checksum](https://github.com/robbins123456-svg/steam-library-health-auditor-releases/releases/download/v4.5.5-rc.3/SHA256SUMS.txt) · [Quick start](#download-and-run) · [Screenshots](#screenshots) · [Privacy and support](Docs/PRIVACY.md)
-
-> [!IMPORTANT]
-> Use the download button above to obtain the application. Do not use GitHub's **Code → Download ZIP** button, as that downloads repository documentation rather than the application.
->
-> Extract the downloaded application ZIP and double-click **Start Here.bat** to begin. No installation or GitHub account is required.
+**[Official downloads and release notes](https://github.com/robbins123456-svg/steam-library-health-auditor-releases/releases)** · [Quick start](#download-and-run) · [Screenshots](#screenshots) · [Privacy and support](Docs/PRIVACY.md)
 
 ## At a glance
 
@@ -36,7 +29,7 @@ Steam Library Health Auditor is a portable Windows utility that examines your St
 
 ### Interactive library health dashboard
 
-![Steam Library Health Auditor RC3 dashboard with health score, storage estimates, and collapsible report sections](Screenshots/02-dashboard.png)
+![Steam Library Health Auditor RC3 dashboard with health score, storage estimates, and collapsible report sections](https://raw.githubusercontent.com/robbins123456-svg/steam-library-health-auditor-releases/main/Screenshots/02-dashboard.png)
 
 *Actual RC3 report from a sample real-world audit. Potential cleanup estimates require verification; they are not guaranteed reclaimable space.*
 
@@ -45,11 +38,11 @@ Steam Library Health Auditor is a portable Windows utility that examines your St
 
 ### Actionable findings
 
-![Filterable findings with individual game evidence and recommendations](Screenshots/03-actionable-findings.png)
+![Filterable findings with individual game evidence and recommendations](https://raw.githubusercontent.com/robbins123456-svg/steam-library-health-auditor-releases/main/Screenshots/03-actionable-findings.png)
 
 ### Potential duplicate cleanup
 
-![Side-by-side retained and potentially redundant game installations with preservation guidance](Screenshots/04-duplicate-cleanup.png)
+![Side-by-side retained and potentially redundant game installations with preservation guidance](https://raw.githubusercontent.com/robbins123456-svg/steam-library-health-auditor-releases/main/Screenshots/04-duplicate-cleanup.png)
 
 </details>
 
@@ -58,11 +51,11 @@ Steam Library Health Auditor is a portable Windows utility that examines your St
 
 ### Game placement recommendations
 
-![Game storage requirements and destination capacity checks](Screenshots/05-storage-placement.png)
+![Game storage requirements and destination capacity checks](https://raw.githubusercontent.com/robbins123456-svg/steam-library-health-auditor-releases/main/Screenshots/05-storage-placement.png)
 
 ### Drive capacity and update-space reserves
 
-![Library availability, storage media and free-space warnings](Screenshots/06-drive-capacity.png)
+![Library availability, storage media and free-space warnings](https://raw.githubusercontent.com/robbins123456-svg/steam-library-health-auditor-releases/main/Screenshots/06-drive-capacity.png)
 
 </details>
 
@@ -71,11 +64,11 @@ Steam Library Health Auditor is a portable Windows utility that examines your St
 
 ### Startup menu
 
-![RC3 startup menu showing audit, settings, updates and support options](Screenshots/01-startup-menu.png)
+![RC3 startup menu showing audit, settings, updates and support options](https://raw.githubusercontent.com/robbins123456-svg/steam-library-health-auditor-releases/main/Screenshots/01-startup-menu.png)
 
 ### Console audit summary
 
-![Read-only console scan results and recommended next actions](Screenshots/07-console-audit-summary.png)
+![Read-only console scan results and recommended next actions](https://raw.githubusercontent.com/robbins123456-svg/steam-library-health-auditor-releases/main/Screenshots/07-console-audit-summary.png)
 
 </details>
 
@@ -91,7 +84,7 @@ Steam Library Health Auditor is a portable Windows utility that examines your St
 
 No GitHub account is needed for the public download. Internet access is optional for the audit itself. Application updates are available from option 7 with explicit approval.
 
-**Current release: v4.5.5-rc.3 — WORK IN PROGRESS / PRE-RELEASE** (publicly available). This is not a finished 1.0 release. The current build passed 233 automated regression tests and hands-on acceptance, including a live RC2-to-RC3 upgrade with preserved settings and report history. Independent current-build testing is still outstanding.
+**v4.5.5-rc.4 — WORK IN PROGRESS / PRE-RELEASE.** The feature-complete engineering build passed 247 Windows PowerShell regression checks, including support privacy, report provenance and path safety. Hands-on testing of earlier internal builds covered local and OneDrive installations, nine placeholder game titles, staging associations and recent historical support exports. Final versioned package and RC3-to-RC4 updater acceptance are separate checks. See the official releases page for published builds.
 
 ---
 
@@ -134,7 +127,7 @@ The audit does **not** delete, move, repair, verify, or rewrite Steam/game files
 
 | Menu | Action |
 |---|---|
-| 1 or Enter | Run library audit; on first audit, choose whether to enable monthly Steam requirements refresh. |
+| 1 (or Enter on initial menu entry) | Run library audit; on first audit, choose whether to enable monthly Steam requirements refresh. |
 | 2 | Refresh game storage recommendations; requires an existing audit and separate approval. Run another audit afterward. |
 | 3 | Open latest audit report. |
 | 4 | Create a local support report (Basic, Detailed, Full or Customize). |
@@ -168,7 +161,7 @@ Use Start Here option 5 (Settings) to enable or disable monthly requirements che
 
 ### Support and application updates
 
-Option 4 creates a local Basic, Detailed, Full or customized support ZIP after preview and approval. Select the intended audit attempt; unavailable or overwritten linked evidence is not replaced with another audit. Custom starts with Basic defaults: toggle categories, B resets to Basic, D resets to Detailed, E edits the comment, P previews and returns to selections, C requests exact ZIP approval, and Q cancels. An incomplete preview must be completed before approval; changes invalidate the prior preview. Keep ZIPs local in `Support Reports` unless the maintainer requests a private submission after intake opens; see [Privacy](Docs/PRIVACY.md).
+Option 4 creates a local Basic, Detailed, Full or customized support ZIP after preview and approval. Select the intended audit attempt; unavailable or overwritten linked evidence is not replaced with another audit. Custom starts with Basic defaults: toggle categories, B resets to Basic, D resets to Detailed, E edits the comment, P previews and returns to selections, C requests exact ZIP approval, and Q cancels. In the archive preview, Enter/N advances, E skips to the final page, and Q cancels. Skipping does not change the included contents or bypass explicit ZIP approval; changes invalidate the prior preview. The auditor keeps up to three exact private report snapshots (32 MiB each) under `Program/Working/SupportAttempts` for recent selected attempts. Unsafe or unverifiable files are not pruned automatically. Cloud synchronization may independently upload these local files. Keep ZIPs local in `Support Reports` unless the maintainer requests a private submission after intake opens; see [Privacy](Docs/PRIVACY.md).
 
 Option 8 opens Contact Support with Gmail, Outlook.com/Hotmail, default mail handler or clipboard choices; review and send the generic email yourself. Webmail opens in your default browser; no automatic attachments, sending or uploads. Contact is also offered after ZIP creation. The maintainer sends a case-specific Dropbox File Request only if evidence is needed and intake is available. General support is available internationally; initial diagnostic file intake is planned for US users only and is not yet open.
 
@@ -222,7 +215,7 @@ See the full packaged `LICENSE.txt` (repository `LICENSE`) for the authoritative
 
 ## Release status
 
-**v4.5.5-rc.3 — pre-release / active development.** This documentation-focused update builds on RC2, which passed 231 automated Windows regression tests and 11 hands-on packaged acceptance checks, including the support menu, Custom preview, and update consent/failure handling. RC2 was publicly released on November 27, 2026 (Pacific time). RC3 passed 233 automated regression tests, six final interactive acceptance checks, and the live RC2-to-RC3 update including eight migration checks and a functional rollback launch. Independent current-package verification remains outstanding. This software may contain defects, incomplete recommendations, and changing behavior. Development continues. The original development repository, reports, validation data and internal history are private and **are not part of the user download**.
+**v4.5.5-rc.4 — pre-release / active development.** RC4 addresses tester-reported issues with support exports, cloud-synchronized installation paths, repeated audit launches, placeholder game names and historical report selection. The feature-complete engineering build passed 247 Windows PowerShell regression checks, including support privacy, report provenance and path safety. Hands-on testing of earlier internal builds covered local and OneDrive installations, nine placeholder game titles, staging associations and recent historical support exports. Final versioned package and RC3-to-RC4 updater acceptance are separate checks. This software may contain defects and incomplete recommendations. The private development repository, local reports and validation materials are not part of the download.
 
 For user-facing technical details see the `Documentation` folder in the ZIP (or `Docs` in the distribution repository).
 
